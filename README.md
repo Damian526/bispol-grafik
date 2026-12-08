@@ -20,8 +20,12 @@ npm run dev            # tryb deweloperski: http://localhost:3000
 npm run build && npm start   # tryb produkcyjny
 ```
 
-Kliknięcie czegokolwiek w aplikacji odtwarza dźwięk `ZBYNIOOO`
-(plik w [`public/sounds/`](public/sounds/)).
+Kliknięcia odtwarzają dźwięki (pliki w [`public/sounds/`](public/sounds/)), zależnie od klikniętego dnia
+(przy innych kliknięciach — od wybranego dnia):
+
+- **trzecia zmiana w sobotę lub niedzielę** → `SEREK`,
+- **dzień wolny** → `ZBYNIOOO`,
+- pozostałe dni → cisza.
 
 ### Skróty klawiszowe
 

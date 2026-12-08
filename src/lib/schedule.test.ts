@@ -12,6 +12,7 @@ import {
   listAvailableMonths,
 } from "./schedule";
 import { classifyShift, normalizeShift, parseHoursSpec } from "./shifts";
+import { soundForDay } from "./sounds";
 import { defaultDataPath, loadSchedule } from "./source";
 
 describe("normalizacja zmian i godzin", () => {
@@ -132,5 +133,20 @@ describe("wczytywanie CSV i analityka", () => {
 
     expect(getDefaultYearMonth(schedule, "2026-12-15")).toEqual({ year: 2026, month: 12 });
     expect(getDefaultYearMonth(schedule, "2030-05-01")).toEqual({ year: 2027, month: 1 });
+  });
+});
+
+describe("dźwięki kliknięć", () => {
+  const schedule = loadSchedule(defaultDataPath());
+  const sound = (date: string) => soundForDay(date, schedule[date]);
+
+  it("SEREK dla trzeciej zmiany w weekend, ZBYNIOOO dla wolnego", () => {
+    expect(sound("2026-12-05")).toBe("serek"); // sobota, 3. zmiana
+    expect(sound("2026-12-06")).toBe("serek"); // niedziela, 3. zmiana
+    expect(sound("2026-12-14")).toBeNull(); // poniedziałek, 3. zmiana
+    expect(sound("2026-12-07")).toBe("zbyniooo"); // wolne
+    expect(sound("2026-12-26")).toBe("zbyniooo"); // wolne w sobotę
+    expect(sound("2026-12-09")).toBeNull(); // 1. zmiana
+    expect(sound("2030-01-01")).toBeNull(); // brak danych
   });
 });

@@ -38,8 +38,6 @@ function pickInitialDate(schedule: Schedule, today: IsoDate): IsoDate {
 }
 
 export function GrafikApp({ initialSchedule, initialSource, initialError, today: serverToday }: GrafikAppProps) {
-  useClickSound();
-
   const [schedule, setSchedule] = useState(initialSchedule);
   const [source, setSource] = useState(initialSource);
   const [error, setError] = useState(initialError);
@@ -51,6 +49,8 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
   });
   const [filter, setFilter] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+
+  useClickSound(schedule, selected);
 
   const analytics = useMemo(() => analyzeMonth(schedule, view.year, view.month), [schedule, view]);
   const months = useMemo(() => listAvailableMonths(schedule), [schedule]);

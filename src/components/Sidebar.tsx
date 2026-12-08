@@ -102,6 +102,7 @@ function NearbyCard({
               type="button"
               key={date}
               className="nearby-row"
+              data-date={date}
               data-selected={date === selected}
               onClick={() => onSelect(date)}
             >

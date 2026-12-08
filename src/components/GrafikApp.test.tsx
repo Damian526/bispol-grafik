@@ -84,19 +84,40 @@ describe("GrafikApp", () => {
     expect(screen.getByTestId("month-title").textContent).toBe("Grudzień 2026");
   });
 
-  it("odtwarza dźwięk ZBYNIOOO po każdym kliknięciu", () => {
+  it("odtwarza SEREK dla trzeciej zmiany w weekend, ZBYNIOOO dla wolnego, a poza tym milczy", () => {
     renderApp();
-    expect(created.map((a) => a.src)).toEqual(["/sounds/zbyniooo.ogg"]);
-    const [audio] = created;
+    const serek = created.find((a) => a.src === "/sounds/serek.mp3")!;
+    const zbyniooo = created.find((a) => a.src === "/sounds/zbyniooo.ogg")!;
 
-    fireEvent.click(tile(3));
-    expect(audio!.play).toHaveBeenCalledTimes(1);
+    fireEvent.click(tile(5)); // sobota, trzecia zmiana
+    expect(serek.play).toHaveBeenCalledTimes(1);
+    expect(zbyniooo.play).not.toHaveBeenCalled();
 
-    fireEvent.click(within(screen.getByRole("region", { name: "W pobliżu" })).getAllByRole("button")[0]!);
-    expect(audio!.play).toHaveBeenCalledTimes(2);
+    fireEvent.click(tile(7)); // poniedziałek, wolne
+    expect(zbyniooo.play).toHaveBeenCalledTimes(1);
+    expect(serek.play).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(tile(14)); // poniedziałek, trzecia zmiana (nie weekend)
+    fireEvent.click(tile(9)); // środa, pierwsza zmiana
+    expect(serek.play).toHaveBeenCalledTimes(1);
+    expect(zbyniooo.play).toHaveBeenCalledTimes(1);
+
+    // kliknięcie wiersza „W pobliżu” liczy się dla jego dnia (dziś wybrane: 9 → wiersz 10 to 1. zmiana, 7 → wolne)
+    const rows = within(screen.getByRole("region", { name: "W pobliżu" })).getAllByRole("button");
+    fireEvent.click(rows[0]!); // 7 grudnia, wolne
+    expect(zbyniooo.play).toHaveBeenCalledTimes(2);
 
     // klawiatura to nie kliknięcie
     fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(audio!.play).toHaveBeenCalledTimes(2);
+    expect(zbyniooo.play).toHaveBeenCalledTimes(2);
+  });
+
+  it("klik poza dniami używa wybranego dnia", () => {
+    renderApp("2026-12-15");
+    const zbyniooo = created.find((a) => a.src === "/sounds/zbyniooo.ogg")!;
+    fireEvent.click(tile(16)); // wolne → wybrany dzień
+    expect(zbyniooo.play).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Dziś" }));
+    expect(zbyniooo.play).toHaveBeenCalledTimes(2); // wciąż liczy się dzień sprzed kliknięcia (16 grudnia, wolne)
   });
 });
