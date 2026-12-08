@@ -1,0 +1,33 @@
+{
+  "name": "bispol",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Przeglądarka i analiza grafiku zmian oraz godzin pracy (Next.js + CLI)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bispol": "tsx src/cli/index.ts"
+  },
+  "bin": {
+    "bispol": "./bin/bispol.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

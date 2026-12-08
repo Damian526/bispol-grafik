@@ -1,0 +1,19 @@
+[project]
+name = "bispol"
+version = "0.2.0"
+description = "Przeglądarka i analiza grafiku zmian oraz godzin pracy (CLI + GUI)"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "PySide6-Essentials>=6.12",
+]
+
+[project.scripts]
+bispol = "bispol.cli:main"
+
+[project.gui-scripts]
+bispol-gui = "bispol.cli:main_gui"
+
+[build-system]
+requires = ["uv_build>=0.7,<1"]
+build-backend = "uv_build"

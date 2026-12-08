@@ -1,0 +1,32 @@
+data,dzien,dzien_tygodnia,zmiana
+2026-12-01,1,WT,pierwsza zmiana
+2026-12-02,2,ŚR,druga zmiana
+2026-12-03,3,CZW,druga zmiana
+2026-12-04,4,PT,trzecia zmiana
+2026-12-05,5,SOB,trzecia zmiana
+2026-12-06,6,NIEDZ,trzecia zmiana
+2026-12-07,7,PON,wolne
+2026-12-08,8,WT,wolne
+2026-12-09,9,ŚR,pierwsza zmiana
+2026-12-10,10,CZW,pierwsza zmiana
+2026-12-11,11,PT,druga zmiana
+2026-12-12,12,SOB,druga zmiana
+2026-12-13,13,NIEDZ,druga zmiana
+2026-12-14,14,PON,trzecia zmiana
+2026-12-15,15,WT,trzecia zmiana
+2026-12-16,16,ŚR,wolne
+2026-12-17,17,CZW,wolne
+2026-12-18,18,PT,pierwsza zmiana
+2026-12-19,19,SOB,pierwsza zmiana
+2026-12-20,20,NIEDZ,pierwsza zmiana
+2026-12-21,21,PON,druga zmiana
+2026-12-22,22,WT,druga zmiana
+2026-12-23,23,ŚR,wolne
+2026-12-24,24,CZW,wolne
+2026-12-25,25,PT,wolne
+2026-12-26,26,SOB,wolne
+2026-12-27,27,NIEDZ,wolne
+2026-12-28,28,PON,wolne
+2026-12-29,29,WT,wolne
+2026-12-30,30,ŚR,wolne
+2026-12-31,31,CZW,wolne
