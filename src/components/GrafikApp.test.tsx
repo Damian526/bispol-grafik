@@ -23,7 +23,10 @@ const source = describeSource(path);
 
 function renderApp(today = "2026-12-15") {
   return render(
-    <GrafikApp initialSchedule={schedule} initialSource={source} initialError={null} today={today} />,
+    <GrafikApp initialSchedule={schedule} initialSource={source} initialError={null}
+      today={today}
+      canChangeSource
+    />,
   );
 }
 

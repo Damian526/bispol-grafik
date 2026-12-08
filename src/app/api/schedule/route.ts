@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loadCurrent, loadSchedule, describeSource, setSourcePath } from "@/lib/source";
+import { describeSource, isSourceChangeAllowed, loadCurrent, loadSchedule, setSourcePath } from "@/lib/source";
 import { resolve } from "node:path";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +17,9 @@ export async function GET() {
 
 /** Zmienia źródło danych (plik CSV lub folder z plikami CSV) na lokalnym dysku serwera. */
 export async function PUT(request: Request) {
+  if (!isSourceChangeAllowed()) {
+    return NextResponse.json({ error: "Zmiana źródła danych jest wyłączona w tym środowisku." }, { status: 403 });
+  }
   let path: unknown;
   try {
     ({ path } = (await request.json()) as { path?: unknown });

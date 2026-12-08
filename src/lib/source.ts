@@ -49,6 +49,11 @@ export function describeSource(path: string): SourceInfo {
   };
 }
 
+/** Zmiana źródła danych z przeglądarki jest wyłączona na Vercel (i gdy BISPOL_READONLY=1). */
+export function isSourceChangeAllowed(): boolean {
+  return !process.env.VERCEL && process.env.BISPOL_READONLY !== "1";
+}
+
 // Wybrane źródło danych żyje w pamięci procesu serwera (aplikacja lokalna, jeden użytkownik).
 let currentPath: string | null = null;
 

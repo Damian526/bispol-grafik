@@ -24,6 +24,7 @@ interface GrafikAppProps {
   initialSource: SourceInfo;
   initialError: string | null;
   today: IsoDate;
+  canChangeSource: boolean;
 }
 
 interface ApiPayload {
@@ -37,7 +38,7 @@ function pickInitialDate(schedule: Schedule, today: IsoDate): IsoDate {
   return sortedDates(schedule)[0] ?? today;
 }
 
-export function GrafikApp({ initialSchedule, initialSource, initialError, today: serverToday }: GrafikAppProps) {
+export function GrafikApp({ initialSchedule, initialSource, initialError, today: serverToday, canChangeSource }: GrafikAppProps) {
   const [schedule, setSchedule] = useState(initialSchedule);
   const [source, setSource] = useState(initialSource);
   const [error, setError] = useState(initialError);
@@ -51,6 +52,9 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
   const [dialogOpen, setDialogOpen] = useState(false);
 
   useClickSound(schedule, selected);
+
+  // Serwer może działać w innej strefie czasowej — „dziś” ustalamy też po stronie przeglądarki.
+  useEffect(() => setToday(todayIso()), []);
 
   const analytics = useMemo(() => analyzeMonth(schedule, view.year, view.month), [schedule, view]);
   const months = useMemo(() => listAvailableMonths(schedule), [schedule]);
@@ -248,9 +252,11 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
         <button type="button" className="btn" title="Przeładuj dane (R)" onClick={() => void reload()}>
           Odśwież
         </button>
-        <button type="button" className="btn" onClick={() => setDialogOpen(true)}>
-          Źródło danych…
-        </button>
+        {canChangeSource && (
+          <button type="button" className="btn" onClick={() => setDialogOpen(true)}>
+            Źródło danych…
+          </button>
+        )}
       </header>
 
       <div className="filter-bar" role="toolbar" aria-label="Filtr zmian">

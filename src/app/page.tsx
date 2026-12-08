@@ -1,14 +1,23 @@
 import { GrafikApp } from "@/components/GrafikApp";
-import { todayIso } from "@/lib/dates";
-import { loadCurrent, describeSource, getSourcePath } from "@/lib/source";
+import { todayInZone } from "@/lib/dates";
+import { describeSource, getSourcePath, isSourceChangeAllowed, loadCurrent } from "@/lib/source";
 
 export const dynamic = "force-dynamic";
 
 export default function Page() {
-  const today = todayIso();
+  const today = todayInZone(process.env.BISPOL_TZ ?? "Europe/Warsaw");
+  const canChangeSource = isSourceChangeAllowed();
   try {
     const { schedule, source } = loadCurrent();
-    return <GrafikApp initialSchedule={schedule} initialSource={source} initialError={null} today={today} />;
+    return (
+      <GrafikApp
+        initialSchedule={schedule}
+        initialSource={source}
+        initialError={null}
+        today={today}
+        canChangeSource={canChangeSource}
+      />
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return (
@@ -17,6 +26,7 @@ export default function Page() {
         initialSource={describeSource(getSourcePath())}
         initialError={message}
         today={today}
+        canChangeSource={canChangeSource}
       />
     );
   }

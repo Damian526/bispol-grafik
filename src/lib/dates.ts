@@ -89,6 +89,16 @@ export function todayIso(now: Date = new Date()): IsoDate {
   return makeDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
 }
 
+/** Dzisiejsza data w podanej strefie czasowej (np. "Europe/Warsaw") — serwery często działają w UTC. */
+export function todayInZone(timeZone: string, now: Date = new Date()): IsoDate {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
 /** Przesuwa (rok, miesiąc) o `delta` miesięcy. */
 export function shiftYearMonth(
   year: number,
