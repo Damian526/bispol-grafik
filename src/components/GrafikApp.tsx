@@ -15,6 +15,8 @@ import { analyzeMonth, listAvailableMonths, sortedDates, type Schedule } from "@
 import { classifyShift } from "@/lib/shifts";
 import type { SourceInfo } from "@/lib/source";
 import { Calendar } from "./Calendar";
+import { JumpScare } from "./JumpScare";
+import { Logo } from "./Logo";
 import { Sidebar } from "./Sidebar";
 import { SourceDialog } from "./SourceDialog";
 import { useClickSound } from "./useClickSound";
@@ -51,7 +53,9 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
   const [filter, setFilter] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
 
-  useClickSound(schedule, selected);
+  const [scareDate, setScareDate] = useState<IsoDate | null>(null);
+  const closeScare = useCallback(() => setScareDate(null), []);
+  useClickSound(schedule, selected, setScareDate);
 
   // Serwer może działać w innej strefie czasowej — „dziś” ustalamy też po stronie przeglądarki.
   useEffect(() => setToday(todayIso()), []);
@@ -205,6 +209,8 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
   return (
     <div className="app">
       <header className="header-bar">
+        <Logo />
+        <span className="header-divider" aria-hidden="true" />
         <button
           type="button"
           className="btn btn-icon"
@@ -316,6 +322,8 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
           onStep={stepDay}
         />
       </main>
+
+      {scareDate && <JumpScare date={scareDate} onClose={closeScare} />}
 
       {dialogOpen && (
         <SourceDialog currentPath={source.path} onSubmit={changeSource} onClose={() => setDialogOpen(false)} />

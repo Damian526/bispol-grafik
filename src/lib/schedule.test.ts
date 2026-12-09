@@ -140,10 +140,11 @@ describe("dźwięki kliknięć", () => {
   const schedule = loadSchedule(defaultDataPath());
   const sound = (date: string) => soundForDay(date, schedule[date]);
 
-  it("SEREK dla trzeciej zmiany w weekend, ZBYNIOOO dla wolnego", () => {
+  it("SEREK (3. zmiana w weekend), JUMPSCARE (3. zmiana w tygodniu), ZBYNIOOO (wolne)", () => {
     expect(sound("2026-12-05")).toBe("serek"); // sobota, 3. zmiana
     expect(sound("2026-12-06")).toBe("serek"); // niedziela, 3. zmiana
-    expect(sound("2026-12-14")).toBeNull(); // poniedziałek, 3. zmiana
+    expect(sound("2026-12-14")).toBe("jumpscare"); // poniedziałek, 3. zmiana
+    expect(sound("2026-12-04")).toBe("jumpscare"); // piątek, 3. zmiana
     expect(sound("2026-12-07")).toBe("zbyniooo"); // wolne
     expect(sound("2026-12-26")).toBe("zbyniooo"); // wolne w sobotę
     expect(sound("2026-12-09")).toBeNull(); // 1. zmiana

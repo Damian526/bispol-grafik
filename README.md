@@ -2,7 +2,7 @@
 
 Aplikacja do przeglądania i analizy grafiku zmian oraz godzin pracy:
 nowoczesny ciemny interfejs w przeglądarce (**Next.js 16 + React 19 + TypeScript**) oraz CLI w terminalu.
-To przepisana na TypeScript wersja aplikacji z Pythona (Qt/PySide6) — stara wersja leży w [`legacy-python/`](legacy-python/).
+To przepisana na TypeScript wersja aplikacji z Pythona (Qt/PySide6); stara wersja jest w historii gita (commit `8d3c182`).
 
 ## Wymagania
 
@@ -24,6 +24,7 @@ Kliknięcia odtwarzają dźwięki (pliki w [`public/sounds/`](public/sounds/)), 
 (przy innych kliknięciach — od wybranego dnia):
 
 - **trzecia zmiana w sobotę lub niedzielę** → `SEREK`,
+- **trzecia zmiana w dzień powszedni (pon–pt)** → JUMP SCARE: chwila ciemności i ciszy, potem potwór rzuca się na ekran z głośnym syntezowanym wrzaskiem, migotaniem i drganiem obrazu (znika po ok. 3 s lub po kliknięciu; przy systemowym „ogranicz ruch” bez błysków i drgań),
 - **dzień wolny** → `ZBYNIOOO`,
 - pozostałe dni → cisza.
 

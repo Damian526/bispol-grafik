@@ -10,7 +10,11 @@ class FakeAudio {
   src: string;
   currentTime = 0;
   preload = "";
+  duration = 3;
+  error = null;
   play = vi.fn(() => Promise.resolve());
+  canPlayType = () => "probably";
+  addEventListener = vi.fn();
   constructor(src: string) {
     this.src = src;
     created.push(this);
@@ -36,11 +40,13 @@ const tile = (day: number) =>
 beforeEach(() => {
   created.length = 0;
   vi.stubGlobal("Audio", FakeAudio);
+  vi.spyOn(console, "log").mockImplementation(() => {}); // logi diagnostyczne dźwięku
 });
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe("GrafikApp", () => {
@@ -87,7 +93,7 @@ describe("GrafikApp", () => {
     expect(screen.getByTestId("month-title").textContent).toBe("Grudzień 2026");
   });
 
-  it("odtwarza SEREK dla trzeciej zmiany w weekend, ZBYNIOOO dla wolnego, a poza tym milczy", () => {
+  it("SEREK (3. zmiana w weekend), ZBYNIOOO (wolne), pozostałe dni milczą", () => {
     renderApp();
     const serek = created.find((a) => a.src === "/sounds/serek.mp3")!;
     const zbyniooo = created.find((a) => a.src === "/sounds/zbyniooo.ogg")!;
@@ -100,7 +106,6 @@ describe("GrafikApp", () => {
     expect(zbyniooo.play).toHaveBeenCalledTimes(1);
     expect(serek.play).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(tile(14)); // poniedziałek, trzecia zmiana (nie weekend)
     fireEvent.click(tile(9)); // środa, pierwsza zmiana
     expect(serek.play).toHaveBeenCalledTimes(1);
     expect(zbyniooo.play).toHaveBeenCalledTimes(1);
@@ -113,6 +118,27 @@ describe("GrafikApp", () => {
     // klawiatura to nie kliknięcie
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(zbyniooo.play).toHaveBeenCalledTimes(2);
+  });
+
+  it("trzecia zmiana w tygodniu: jump scare na ekranie, bez SEREK/ZBYNIOOO, zamykany kliknięciem", () => {
+    renderApp();
+    const serek = created.find((a) => a.src === "/sounds/serek.mp3")!;
+    const zbyniooo = created.find((a) => a.src === "/sounds/zbyniooo.ogg")!;
+    expect(screen.queryByTestId("jumpscare")).toBeNull();
+
+    fireEvent.click(tile(14)); // poniedziałek, trzecia zmiana
+    const scare = screen.getByTestId("jumpscare");
+    expect(scare.querySelector("svg")).not.toBeNull(); // potwór
+    expect(scare.textContent).toContain("14 grudnia");
+    expect(serek.play).not.toHaveBeenCalled();
+    expect(zbyniooo.play).not.toHaveBeenCalled();
+
+    // kliknięcie w ducha zamyka go i nie odpala ponownie (wybrany dzień to wciąż 14.)
+    fireEvent.click(scare);
+    expect(screen.queryByTestId("jumpscare")).toBeNull();
+
+    fireEvent.click(tile(9)); // 1. zmiana — bez efektu
+    expect(screen.queryByTestId("jumpscare")).toBeNull();
   });
 
   it("klik poza dniami używa wybranego dnia", () => {
