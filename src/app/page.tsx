@@ -1,14 +1,15 @@
 import { GrafikApp } from "@/components/GrafikApp";
 import { todayInZone } from "@/lib/dates";
-import { describeSource, getSourcePath, isSourceChangeAllowed, loadCurrent } from "@/lib/source";
+import { describeSource, getSourcePath, isSourceChangeAllowed } from "@/lib/source";
+import { loadCurrentWithStorage } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-export default function Page() {
+export default async function Page() {
   const today = todayInZone(process.env.BISPOL_TZ ?? "Europe/Warsaw");
   const canChangeSource = isSourceChangeAllowed();
   try {
-    const { schedule, source } = loadCurrent();
+    const { schedule, source } = await loadCurrentWithStorage();
     return (
       <GrafikApp
         initialSchedule={schedule}

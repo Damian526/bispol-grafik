@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { MONTH_NOMINATIVE, STANDARD_SHIFT_ORDER } from "@/lib/constants";
 import {
@@ -258,6 +259,9 @@ export function GrafikApp({ initialSchedule, initialSource, initialError, today:
         <button type="button" className="btn" title="Przeładuj dane (R)" onClick={() => void reload()}>
           Odśwież
         </button>
+        <Link className="btn" href="/panel" title="Dodaj grafik z pliku CSV lub ze zdjęcia">
+          Panel
+        </Link>
         {canChangeSource && (
           <button type="button" className="btn" onClick={() => setDialogOpen(true)}>
             Źródło danych…

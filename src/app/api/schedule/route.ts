@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { describeSource, isSourceChangeAllowed, loadCurrent, loadSchedule, setSourcePath } from "@/lib/source";
+import { describeSource, isSourceChangeAllowed, loadSchedule, setSourcePath } from "@/lib/source";
+import { loadCurrentWithStorage } from "@/lib/storage";
 import { resolve } from "node:path";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ const errorMessage = (error: unknown) => (error instanceof Error ? error.message
 /** Przeładowuje aktualne źródło z dysku. */
 export async function GET() {
   try {
-    return NextResponse.json(loadCurrent());
+    return NextResponse.json(await loadCurrentWithStorage());
   } catch (error) {
     return NextResponse.json({ error: errorMessage(error) }, { status: 500 });
   }

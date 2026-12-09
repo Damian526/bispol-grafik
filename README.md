@@ -108,6 +108,34 @@ dzien,zmiana,godziny
 
 Zamiast `dzien` można podać pełną datę w kolumnie `data` (`RRRR-MM-DD`) — wtedy nazwa pliku jest dowolna.
 
+## Panel (`/panel`)
+
+Strona `/panel` (przycisk **Panel** w nagłówku) pozwala dodać grafik miesiąca na dwa sposoby:
+
+1. **Plik CSV** — wybierasz plik (`dzien,zmiana[,godziny]` albo z kolumną `data`), widzisz podgląd miesiąca i możesz poprawić pojedyncze dni.
+2. **Zrzut ekranu lub zdjęcie kalendarza** — kropki pod/przy dniu: **1 kropka = 1. zmiana, 2 = 2. zmiana, 3 = 3. zmiana, brak kropek = wolne**.
+   - *Zrzut ekranu z telefonu* (widok miesiąca): rozmiar kropki jest wykrywany automatycznie, działa też w trybie ciemnym i z kropkami w różnych kolorach.
+   - *Zdjęcie papierowego kalendarza*: dodatkowo ustawiasz wielkość kropki; linie siatki i cyfry są ignorowane.
+   - Tryb wybierany jest sam po proporcjach obrazu (wysoki = zrzut), ale można go zmienić.
+   - Na podglądzie przeciągnij myszą ramkę na siatce dni (bez nazw dni tygodnia); żółte numery muszą zgadzać się z kalendarzem,
+     zielone kółka to wykryte kropki. Obraz jest przetwarzany wyłącznie w przeglądarce (nigdzie się nie wysyła).
+   - Dni, w których wykryto więcej niż 3 kropki, zostają puste i są podświetlone na czerwono.
+
+Wynik zawsze możesz poprawić ręcznie, a potem **Zapisz** albo **Pobierz** plik CSV.
+
+### Gdzie trafia zapis
+
+| Środowisko | Miejsce zapisu | Wymagania |
+| --- | --- | --- |
+| Lokalnie | plik `csv/RRRR-MM.csv` | — |
+| Vercel | prywatny magazyn **Vercel Blob** (`grafik/RRRR-MM.csv`) | store Blob podłączony do projektu (`BLOB_READ_WRITE_TOKEN`) i hasło `PANEL_PASSWORD` |
+
+- Pliki z folderu `csv/` w repozytorium są danymi startowymi. Miesiąc zapisany w Blob **zastępuje w całości** ten sam miesiąc z `csv/`.
+- Panel pyta przed nadpisaniem istniejącego miesiąca. Zapis na Vercel wymaga hasła z `PANEL_PASSWORD` (bez tej zmiennej zapis jest wyłączony).
+- Strona z grafikiem jest publiczna; hasło chroni tylko zapis. Blob jest prywatny — odczytuje go wyłącznie serwer.
+- `BISPOL_STORAGE=blob` (lub `disk`) wymusza tryb zapisu niezależnie od środowiska, np. do lokalnego testu Blob.
+- Plik `.env` z tokenem jest w `.gitignore` — nie commituj go.
+
 ## Testy i kontrola typów
 
 ```bash
@@ -120,7 +148,10 @@ npm run typecheck
 ```
 src/lib/         logika współdzielona przez WWW i CLI (daty, zmiany, CSV, analityka)
 src/lib/source.ts  odczyt plików z dysku (tylko po stronie serwera / CLI)
-src/app/         Next.js App Router: strona główna i API /api/schedule
+src/lib/photo.ts   odczyt kropek ze zdjęcia kalendarza (czyste piksele → liczba kropek na dzień)
+src/lib/panel.ts   plan miesiąca ↔ CSV, układ kalendarza na zdjęciu
+src/lib/storage.ts zapis i odczyt miesięcy: dysk lokalnie, Vercel Blob na Vercel
+src/app/         Next.js App Router: strona główna, /panel oraz API (/api/schedule, /api/panel)
 src/components/  interfejs React (kalendarz, panel boczny, dźwięki kliknięć)
 src/cli/         CLI (parsowanie argumentów, formatowanie, uruchamianie)
 csv/             dane grafiku
